@@ -1,6 +1,71 @@
 # review-analyzer
 AI 리뷰 분석 및 시각화 프로그램
 
+## 프로젝트 개요
+리뷰 CSV 파일을 올리면 리뷰의 긍정·부정을 분석하고, 자주 나오는 키워드를 뽑아서 통계와 그래프로 보여주는 프로그램이다. 분석 결과는 CSV 파일로 내려받을 수 있다.
+
+AI 모델을 직접 학습시키지 않고 Hugging Face의 사전학습 모델과 기존 Python 라이브러리를 사용했다. 실행 화면은 아래 3번 항목에 있다.
+
+프로그램은 다음 순서로 동작한다.
+1. 리뷰 CSV 파일 업로드
+2. 데이터 전처리 (data_loader.py)
+3. AI 감정 분석 (sentiment.py)
+4. 주요 키워드 분석 (keyword_analysis.py)
+5. 통계 계산과 그래프 확인 (statistics.py, app.py)
+6. 분석 결과 CSV 다운로드
+
+## 폴더 구성
+- app.py : 대시보드 화면
+- requirements.txt : 사용한 패키지와 버전
+- data/sample_reviews.csv : 테스트용 리뷰 데이터
+- data/stopwords.txt : 키워드 분석에 쓰는 불용어 목록
+- docs/dashboard-demo.png : 실행 화면 이미지
+- src/data_loader.py : 데이터 전처리
+- src/sentiment.py : 감정 분석
+- src/keyword_analysis.py : 키워드 분석
+- src/statistics.py : 통계 계산
+
+## 팀 구성
+- 1번 (팀장, yoonys213) : 데이터 전처리, GitHub와 문서 관리
+- 2번 (Kkobukwang) : AI 감정 분석
+- 3번 (rrrriinnn) : 주요 키워드 분석
+- 4번 (nosens4) : 통계, 시각화, 대시보드
+
+각자 본인 브랜치에서 작업한 뒤 Pull Request를 올렸고, 팀장이 확인하고 승인해서 main에 합쳤다.
+
+## 전체 설치 및 실행 방법
+Windows, Python 3.12 기준이다. 아래 명령어를 순서대로 실행한다.
+
+```powershell
+git clone https://github.com/yoonys213/review-analyzer.git
+cd review-analyzer
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+브라우저가 열리면 CSV 파일을 올리거나 샘플 리뷰 사용을 선택하고 분석 실행 버튼을 누른다. 처음 실행할 때는 감정 분석 모델을 내려받기 때문에 시간이 걸린다.
+
+## 0. 데이터 전처리
+
+### 주요 기능
+- CSV 파일 불러오기 (UTF-8, 엑셀에서 저장한 CP949 모두 지원)
+- 빈 리뷰와 중복 리뷰 제거
+- 불필요한 공백, 이모지, 특수문자 정리
+- 정리된 리뷰를 id, review 열로 반환 (load_reviews 함수)
+- 예외 처리 (파일 없음, CSV가 아닌 파일, 빈 파일, review 열 없음, 남은 리뷰 없음)
+
+### 사용 라이브러리
+- pandas 3.1.2
+
+### 실행 방법
+```powershell
+python src/data_loader.py
+```
+샘플 리뷰 30개가 전처리 후 25개로 줄어드는 것을 확인할 수 있다.
+
+### 참고 자료
+- pandas 공식 문서: https://pandas.pydata.org/docs/
 ## 1. AI 감정 분석
 
 ### 사용 모델
